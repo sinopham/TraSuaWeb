@@ -1,0 +1,19 @@
+@model TraSuaWeb.Models.Product
+@{
+    ViewBag.Title = Model.ProductName;
+}
+
+<h2>@Model.ProductName</h2>
+
+<p><strong>Giá tiền:</strong> @Model.Price.ToString("N0") đ</p>
+<p><strong>Mô tả:</strong> @Model.Description</p>
+
+@using (Html.BeginForm("Add", "Cart", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" value="@Model.ProductId" />
+    <button type="submit" class="btn">Cho vào giỏ hàng</button>
+}
+<a class="btn" href="@Url.Action("Index", "Cart")">Xem giỏ hàng</a>
+<p><a href="@Url.Action("Index", "Product")">&larr; Quay lại danh sách</a></p>
+i danh sách</a></p>

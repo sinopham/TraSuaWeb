@@ -1,0 +1,24 @@
+@{
+    ViewBag.Title = "Đăng nhập";
+}
+
+<h2>Đăng nhập</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p class="error">@ViewBag.Error</p>
+}
+
+@using (Html.BeginForm("Login", "Account", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <p>
+        <label>Tên đăng nhập</label><br />
+        <input type="text" name="username" />
+    </p>
+    <p>
+        <label>Mật khẩu</label><br />
+        <input type="password" name="password" />
+    </p>
+    <button type="submit" class="btn">Đăng nhập</button>
+}

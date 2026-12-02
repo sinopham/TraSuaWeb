@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Trà sữa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        .nav {
+            background: #808080;
+            color: #fff;
+            padding: 10px 20px;
+        }
+
+            .nav a {
+                color: #fff;
+                margin-right: 16px;
+                text-decoration: none;
+            }
+
+            .nav .right {
+                float: right;
+            }
+
+        .content {
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background: #f2e8e0;
+        }
+
+        .num {
+            text-align: right;
+        }
+
+        .error {
+            color: #c00;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 6px 14px;
+            background: #808080;
+            color: #fff;
+            border: 0;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        form {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        @if (Session["UserId"] != null)
+        {
+            <a href="@Url.Action("Index", "Product")">Sản phẩm</a>
+            <a href="@Url.Action("Index", "Cart")">Giỏ hàng</a>
+            <span class="right">
+                Xin chào, @Session["FullName"] |
+                <a href="@Url.Action("Logout", "Account")">Đăng xuất</a>
+            </span>
+        }
+        else
+        {
+            <span>Trà sữa</span>
+        }
+    </div>
+    <div class="content">
+        @RenderBody()
+    </div>
+</body>
+</html>

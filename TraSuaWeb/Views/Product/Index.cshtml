@@ -1,0 +1,22 @@
+@model IEnumerable<TraSuaWeb.Models.Product>
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+}
+
+<h2>Danh sách sản phẩm</h2>
+
+<p><a class="btn" href="@Url.Action("Index", "Cart")">Xem giỏ hàng</a></p>
+
+<table>
+    <tr>
+        <th>Tên sản phẩm</th>
+        <th class="num">Giá tiền</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.ActionLink(item.ProductName, "Details", new { id = item.ProductId })</td>
+            <td class="num">@item.Price.ToString("N0") đ</td>
+        </tr>
+    }
+</table>

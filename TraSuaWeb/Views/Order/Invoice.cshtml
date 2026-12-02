@@ -1,0 +1,31 @@
+@model TraSuaWeb.Models.Order
+@{
+    ViewBag.Title = "Hóa đơn";
+}
+
+<h2>Hóa đơn #@Model.OrderId</h2>
+<p>Ngày thanh toán: @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+
+<table>
+    <tr>
+        <th>Sản phẩm</th>
+        <th class="num">Giá tiền</th>
+        <th class="num">Số lượng</th>
+        <th class="num">Thành tiền</th>
+    </tr>
+    @foreach (var d in Model.OrderDetails)
+    {
+        <tr>
+            <td>@d.Product.ProductName</td>
+            <td class="num">@d.UnitPrice.ToString("N0") đ</td>
+            <td class="num">@d.Quantity</td>
+            <td class="num">@((d.UnitPrice * d.Quantity).ToString("N0")) đ</td>
+        </tr>
+    }
+    <tr>
+        <td colspan="3"><strong>Tổng tiền thanh toán</strong></td>
+        <td class="num"><strong>@Model.TotalAmount.ToString("N0") đ</strong></td>
+    </tr>
+</table>
+
+<p><a class="btn" href="@Url.Action("Index", "Product")">Tiếp tục mua hàng</a></p>
